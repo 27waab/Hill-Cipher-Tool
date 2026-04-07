@@ -3,64 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hill Cipher Pro | #0075ff Edition</title>
+    <title>Hill Cipher | Duolingo Style</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body { font-family: 'Segoe UI', sans-serif; }
-        .flat-border { border: 3px solid #000; }
-        .main-blue { background-color: #0075ff; }
-        .border-blue { border-color: #0075ff; }
-        input, button, textarea { border-radius: 0 !important; transition: all 0.1s; }
-        button:active { transform: translate(2px, 2px); }
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f7f7f7; }
+        
+        /* تصميم أزرار دولينجو */
+        .duo-button {
+            position: relative;
+            display: inline-block;
+            box-sizing: border-box;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 16px; /* زوايا منحنية تشبه دولينجو */
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: filter 0.2s;
+            user-select: none;
+        }
+
+        /* الزر الأزرق (تشفير) */
+        .btn-blue {
+            background-color: #0075ff;
+            color: white;
+            box-shadow: 0 5px 0 #0056bc; /* العمق */
+        }
+
+        /* الزر الأبيض (فك تشفير) */
+        .btn-white {
+            background-color: #ffffff;
+            color: #afafaf;
+            border: 2px solid #e5e5e5;
+            box-shadow: 0 5px 0 #e5e5e5;
+        }
+
+        /* أنيميشن الضغط */
+        .duo-button:active {
+            box-shadow: none;
+            transform: translateY(5px);
+        }
+
+        /* تصميم مدخلات المصفوفة */
+        .matrix-input {
+            border: 2px solid #e5e5e5;
+            border-radius: 12px;
+            box-shadow: 0 4px 0 #e5e5e5;
+            transition: all 0.1s;
+        }
+        .matrix-input:focus {
+            border-color: #0075ff;
+            box-shadow: 0 4px 0 #0056bc;
+            outline: none;
+        }
+
+        .card {
+            border: 2px solid #e5e5e5;
+            border-radius: 20px;
+        }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-900 min-h-screen p-4 flex items-center justify-center">
+<body class="min-h-screen p-4 flex items-center justify-center">
 
-    <div class="max-w-2xl w-full bg-white flat-border p-6 md:p-10">
-        <header class="mb-8 border-b-4 border-black pb-4">
-            <h1 class="text-4xl font-black uppercase tracking-tighter" style="color: #0075ff;">Hill Cipher</h1>
-            <p class="text-xs font-bold text-gray-400 mt-1 uppercase">Matrix-Based Encryption Engine</p>
+    <div class="max-w-md w-full bg-white card p-8">
+        <header class="mb-10 text-center">
+            <h1 class="text-3xl font-black tracking-tighter" style="color: #0075ff;">HILL CIPHER</h1>
+            <div class="h-1 w-20 bg-blue-100 mx-auto mt-2 rounded-full"></div>
         </header>
 
-        <section class="mb-8">
-            <h2 class="text-sm font-black mb-4 uppercase flex items-center gap-2">
-                <span class="w-3 h-3 main-blue"></span> 1. Key Matrix (2x2)
-            </h2>
-            <div class="flex items-center gap-6">
-                <div class="grid grid-cols-2 gap-2 p-2 main-blue">
-                    <input type="number" id="k00" value="3" class="w-16 h-16 text-center text-xl font-bold outline-none focus:bg-white">
-                    <input type="number" id="k01" value="3" class="w-16 h-16 text-center text-xl font-bold outline-none focus:bg-white">
-                    <input type="number" id="k10" value="2" class="w-16 h-16 text-center text-xl font-bold outline-none focus:bg-white">
-                    <input type="number" id="k11" value="5" class="w-16 h-16 text-center text-xl font-bold outline-none focus:bg-white">
-                </div>
-                <div class="text-[10px] font-bold text-gray-400 leading-tight uppercase">
-                    Determinant must be<br>coprime with 26
-                </div>
+        <section class="mb-10 text-center">
+            <h2 class="text-xs font-black text-gray-400 mb-6 uppercase tracking-widest">Key Matrix 2x2</h2>
+            <div class="grid grid-cols-2 gap-4 w-40 mx-auto">
+                <input type="number" id="k00" value="3" class="matrix-input w-16 h-16 text-center text-xl font-black">
+                <input type="number" id="k01" value="3" class="matrix-input w-16 h-16 text-center text-xl font-black">
+                <input type="number" id="k10" value="2" class="matrix-input w-16 h-16 text-center text-xl font-black">
+                <input type="number" id="k11" value="5" class="matrix-input w-16 h-16 text-center text-xl font-black">
             </div>
         </section>
 
-        <section class="mb-8">
-            <h2 class="text-sm font-black mb-2 uppercase flex items-center gap-2">
-                <span class="w-3 h-3 main-blue"></span> 2. Input Message
-            </h2>
-            <textarea id="inputText" rows="2" placeholder="TYPE YOUR MESSAGE..." 
-                class="w-full p-4 text-xl font-bold flat-border outline-none focus:border-blue-600 uppercase border-black"></textarea>
+        <section class="mb-10">
+            <textarea id="inputText" rows="2" placeholder="أدخل النص هنا..." 
+                class="w-full p-4 text-lg font-bold border-2 border-gray-200 rounded-2xl outline-none focus:border-blue-400 transition-colors uppercase"></textarea>
         </section>
 
-        <div class="grid grid-cols-2 gap-4 mb-8">
-            <button onclick="process(true)" class="main-blue text-white font-black py-4 border-b-4 border-r-4 border-black hover:brightness-110 uppercase tracking-widest">
-                Encrypt
+        <div class="flex flex-col gap-4">
+            <button onclick="process(true)" class="duo-button btn-blue w-full">
+                تشفير النص
             </button>
-            <button onclick="process(false)" class="bg-white text-black border-2 border-black font-black py-4 hover:bg-gray-100 uppercase tracking-widest">
-                Decrypt
+            <button onclick="process(false)" class="duo-button btn-white w-full">
+                فك التشفير
             </button>
         </div>
 
-        <section id="resultSection" class="hidden p-6 border-4 border-black bg-white">
-            <h2 id="resultLabel" class="text-[10px] font-black uppercase mb-1 text-gray-400">Result:</h2>
-            <div id="resultText" class="text-3xl font-black break-all uppercase tracking-tighter" style="color: #0075ff;"></div>
+        <section id="resultSection" class="hidden mt-10 p-6 bg-blue-50 border-2 border-blue-100 rounded-2xl text-center">
+            <span id="resultLabel" class="text-[10px] font-black text-blue-400 uppercase block mb-1">النتيجة</span>
+            <div id="resultText" class="text-3xl font-black break-all" style="color: #0075ff;"></div>
         </section>
-
     </div>
 
     <script>
@@ -92,7 +131,7 @@
                 let invDet = modInverse(det, 26);
 
                 if (!invDet) {
-                    alert("Invalid Matrix for Decryption!");
+                    alert("المصفوفة غير صالحة لفك التشفير!");
                     return;
                 }
 
@@ -114,7 +153,7 @@
 
             const resSection = document.getElementById('resultSection');
             resSection.classList.remove('hidden');
-            document.getElementById('resultLabel').innerText = isEncrypt ? "Encrypted Text:" : "Decrypted Text:";
+            document.getElementById('resultLabel').innerText = isEncrypt ? "ENCRYPTED:" : "DECRYPTED:";
             document.getElementById('resultText').innerText = output;
         }
     </script>
